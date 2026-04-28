@@ -1,36 +1,117 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🐱 CatGram
 
-## Getting Started
+Rede social retrô de gatos construída com **Next.js 15**, consumindo a [The Cat API](https://thecatapi.com) para exibir fotos reais de gatos no perfil.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Screenshots
+
+### Feed — `/`
+![Tela inicial do CatGram](./img/catgram-inicio.png)
+
+### Perfil — `/perfil`
+![Página de perfil do CatGram](./img/catgram-perfil.png)
+
+---
+
+## Funcionalidades
+
+- Feed global com posts mockados renderizados via `.map()`
+- Página de perfil com avatar, stats, bio e grid de fotos da Cat API
+- Componente `PostCard` reutilizável com props tipadas (`autor`, `conteudo`, `data`, `likes`, `tag`)
+- Navegação client-side sem reload usando `<Link>` do Next.js entre `/` e `/perfil`
+- Visual retrô com scanlines CSS, fontes bitmap e paleta neon
+- API key da Cat API segura via `.env.local` enviada como header `x-api-key`
+- Imagens com `revalidate: 3600` — cache de 1 hora no servidor
+
+---
+
+## Estrutura de arquivos
+
+```
+catgram/
+├── app/                         # pasta raiz do App Router (Next.js)
+│   ├── globals.css              # variáveis CSS, fontes, efeito scanline global
+│   ├── layout.tsx               # RootLayout com metadata
+│   ├── page.tsx                 # rota "/" — feed global
+│   └── feed.module.css          # estilos do feed e sidebar
+│
+├── perfil/
+│   ├── page.tsx                 # rota "/perfil" — página de perfil
+│   └── page.module.css          # estilos do perfil, grid de fotos e posts
+│
+├── components/
+│   ├── PostCard.tsx             # componente de post com props tipadas
+│   └── PostCard.module.css      # estilos do card de post
+│
+├── data/
+│   └── posts.ts                 # array de posts mockados (Post[])
+│
+├── img/
+│   ├── catgram-inicio.png       # screenshot do feed
+│   └── catgram-perfil.png       # screenshot do perfil
+│
+├── .env.local                   # API key (não commitar)
+├── next.config.mjs              # domínio cdn2.thecatapi.com liberado para next/image
+└── package.json
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Como rodar
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**1. Instalar dependências**
+```bash
+npm install
+```
 
-## Learn More
+**2. Configurar a API key**
 
-To learn more about Next.js, take a look at the following resources:
+Crie o arquivo `.env.local` na raiz do projeto:
+```env
+CAT_API_KEY=sua_chave_aqui
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+> A key é enviada como header `x-api-key` em todo fetch para a Cat API. Por ser um Server Component, ela nunca é exposta no browser.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**3. Rodar em desenvolvimento**
+```bash
+npm run dev
+```
 
-## Deploy on Vercel
+Acesse `http://localhost:3000`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Rotas
+
+| Rota | Arquivo | Descrição |
+|------|---------|-----------|
+| `/` | `app/page.tsx` | Feed global com todos os posts e sidebar de usuários online |
+| `/perfil` | `perfil/page.tsx` | Perfil de `@whiskers_99` com avatar, posts filtrados e grid de fotos |
+
+---
+
+## Stack
+
+| Tecnologia | Uso |
+|------------|-----|
+| Next.js 15 | Framework (App Router, Server Components) |
+| TypeScript | Tipagem de props, interfaces e retornos de API |
+| CSS Modules | Estilos escopados por componente/página |
+| The Cat API | Fotos de gatos (avatar + grid) |
+| Google Fonts | VT323, Press Start 2P, Courier Prime |
+
+---
+
+## Conceitos aplicados
+
+- **Componente com props** — `PostCard` recebe `{ autor, conteudo, data, likes, tag? }` tipados via interface TypeScript
+- **Array mockado com `.map()`** — `data/posts.ts` exporta `Post[]` renderizado nas duas páginas
+- **`<Link>` do Next.js** — navegação entre `/` e `/perfil` sem reload de página
+- **Server Components assíncronos** — fetch da Cat API acontece no servidor com `async/await`
+- **Variáveis de ambiente** — `process.env.CAT_API_KEY` acessada apenas server-side
+
+---
+
+> Melhor visto em 800×600 ★ CatGram v1.0 © 2006
