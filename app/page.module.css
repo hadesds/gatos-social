@@ -1,0 +1,211 @@
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 12px 40px;
+}
+
+/* ── TOPBAR ── */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--accent);
+  padding: 10px 0;
+  margin-bottom: 28px;
+  gap: 16px;
+}
+
+.logo {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  text-shadow: 0 0 12px var(--accent);
+  white-space: nowrap;
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+.nav span {
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.nav span:hover {
+  color: var(--accent3);
+}
+
+.navActive {
+  color: var(--accent) !important;
+  text-decoration: underline;
+}
+
+/* Link do next/link dentro da nav */
+.navLink {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.15s;
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+.navLink:hover {
+  color: var(--accent3);
+}
+
+.clock {
+  font-family: 'VT323', monospace;
+  font-size: 16px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ── LAYOUT ── */
+.main {
+  width: 100%;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 20px;
+  align-items: start;
+}
+
+/* ── FEED ── */
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.feedHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  color: var(--accent3);
+  letter-spacing: 2px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.feedCount {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.postList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: sticky;
+  top: 16px;
+}
+
+.sideBox {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 14px;
+}
+
+.sideTitle {
+  font-family: 'VT323', monospace;
+  font-size: 15px;
+  color: var(--accent);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 6px;
+}
+
+.onlineList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.onlineList li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'VT323', monospace;
+  font-size: 16px;
+}
+
+.onlineDot {
+  color: var(--green);
+  font-size: 10px;
+  text-shadow: 0 0 6px var(--green);
+}
+
+.userLink {
+  color: var(--accent2);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.userLink:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.userMuted {
+  color: var(--muted);
+}
+
+.trendList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: 'VT323', monospace;
+  font-size: 16px;
+  color: var(--accent3);
+}
+
+/* ── FOOTER ── */
+.footer {
+  margin-top: 40px;
+  border-top: 1px dashed var(--border);
+  padding-top: 12px;
+  text-align: center;
+  font-family: 'VT323', monospace;
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 700px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+  }
+
+  .nav {
+    gap: 12px;
+    font-size: 16px;
+  }
+}

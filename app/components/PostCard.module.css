@@ -1,0 +1,91 @@
+.card {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 14px 18px;
+  position: relative;
+  transition: box-shadow 0.1s, transform 0.1s;
+}
+
+.card::before {
+  content: '>';
+  position: absolute;
+  left: 6px;
+  top: 14px;
+  font-family: 'VT323', monospace;
+  font-size: 16px;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.card:hover {
+  box-shadow: 3px 3px 0 var(--accent2);
+  transform: translate(-1px, -1px);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.autor {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  color: var(--accent2);
+}
+
+.tag {
+  font-family: 'VT323', monospace;
+  font-size: 14px;
+  color: #000;
+  background: var(--accent3);
+  padding: 0 6px;
+  letter-spacing: 1px;
+}
+
+.data {
+  font-family: 'VT323', monospace;
+  font-size: 14px;
+  color: var(--muted);
+  margin-left: auto;
+}
+
+.conteudo {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.75;
+  border-left: 2px solid var(--border);
+  padding-left: 12px;
+  margin-bottom: 12px;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.likes {
+  font-family: 'VT323', monospace;
+  font-size: 17px;
+  color: var(--accent);
+}
+
+.reply {
+  font-family: 'VT323', monospace;
+  font-size: 15px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.1s;
+}
+
+.reply:hover {
+  color: var(--accent3);
+}
